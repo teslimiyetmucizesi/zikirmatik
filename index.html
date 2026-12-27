@@ -4,7 +4,7 @@
 <style>
 :root{color-scheme:dark;--bg:#030a26;--ink:#fff;--gold:#ffd873;--deep:#d29b4c;--soft:#c9cbdc;--line:#3a3f63}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:linear-gradient(180deg,#04124a 0,#030a26 620px,#01040f 100%) var(--bg);color:var(--ink);font:500 16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(180deg,#04124a 0,#030a26 620px,#01040f 100%) var(--bg);color:var(--ink);font:500 16px/1.5 Poppins,system-ui,sans-serif;overflow-x:hidden}
 main{max-width:560px;margin:auto;padding:18px 16px 40px}
 h1,h2,p{margin:0}h2{color:var(--gold);font-size:22px;line-height:1.25}
 button{font:600 16px Poppins,system-ui,sans-serif;color:var(--gold);background:#0a1540;border:1px solid var(--deep);border-radius:14px;min-height:48px;padding:8px 14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -16,8 +16,8 @@ section{margin-top:34px}
 header{display:flex;align-items:center;gap:12px}header img{width:46px;clip-path:circle(41%);transform:scale(1.2)}header b{display:block;color:var(--gold);font-size:14px;font-weight:600}h1{font-size:20px;line-height:1.2}
 .day{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;margin-top:18px;text-align:center}.day button{padding:0;font-size:24px}.day b{display:block;font-size:26px;line-height:1.2;color:var(--gold)}.day span{color:var(--soft)}
 #say{margin-top:16px;text-align:center;font-size:23px;font-weight:600;line-height:1.3;min-height:60px;display:grid;place-items:center}#say.full{color:var(--gold)}
-#tap{position:relative;display:block;width:min(100%,370px);aspect-ratio:1;margin:4px auto 0;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,#12256b 0,#081346 56%,transparent 57%);user-select:none;-webkit-user-select:none;color:#fff}
-#tap:active{transform:scale(.985)}#tap svg{position:absolute;inset:0;width:100%;height:100%}
+#tap{position:relative;display:block;width:100%;max-width:370px;height:calc(100vw - 32px);max-height:370px;margin:4px auto 0;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,#12256b 0,#081346 56%,transparent 57%);user-select:none;-webkit-user-select:none;color:#fff}
+#tap:active{transform:scale(.985)}#tap svg{position:absolute;top:0;left:0;width:100%;height:100%}
 #tap div{position:relative;pointer-events:none}#n{display:block;font-size:76px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}#tap small{display:block;font-size:16px;font-weight:500;color:var(--soft);margin-top:6px}#tour{color:var(--gold)!important}
 circle{fill:#26305f}circle.on{fill:url(#amber)}
 .vak{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px;text-align:center;font-size:13px;color:var(--soft)}.vak i{display:block;height:10px;border-radius:5px;background:#26305f;overflow:hidden;margin-bottom:4px}.vak u{display:block;height:100%;background:var(--gold)}
@@ -59,9 +59,9 @@ h3{margin:18px 0 8px;font-size:16px;font-weight:600}.g{display:grid;grid-templat
 const $=i=>document.getElementById(i),K='tevhid70',N=70,D=1000,f=n=>n.toLocaleString('tr-TR'),day=i=>new Date(2026,11,26+i);
 const today=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,26))/864e5)},clamp=i=>Math.max(0,Math.min(N-1,i));
 let c=Array(N).fill(0),store=true;
-const load=()=>{try{const a=JSON.parse(localStorage.getItem(K));if(Array.isArray(a))c=c.map((_,i)=>Math.max(0,Math.min(D,a[i]|0)))}catch{store=false}};load();
+const load=()=>{try{const a=JSON.parse(localStorage.getItem(K));if(Array.isArray(a))c=c.map((_,i)=>Math.max(0,Math.min(D,a[i]|0)))}catch(e){store=false}};load();
 let td=today(),s=clamp(td),h=[],arm=0,mt;
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(c))}catch{store=false}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(c))}catch(e){store=false}};
 const say=t=>{$('msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',3500)};
 $('beads').innerHTML=Array.from({length:100},(_,i)=>{const a=(i+1)/100*2*Math.PI-Math.PI/2,b=i==99;return `<circle cx="${(170+152*Math.cos(a)).toFixed(1)}" cy="${(170+152*Math.sin(a)).toFixed(1)}" r="${b?9:4.4}"/>`}).join('');
 const beads=[...$('beads').children];
@@ -80,13 +80,13 @@ const draw=()=>{const v=c[s],r=v%100,ok=v>=D,on=v&&!r?100:r,full=r==99&&!ok;
  if(!store)say('Bu tarayıcı sayını saklayamıyor. Safari veya Chrome’dan aç.')};
 const set=(i,v,rec=1)=>{if(rec)h.push([i,c[i]]);if(h.length>300)h.shift();c[i]=v;save();cell(i);draw()};
 const go=i=>{const o=s;s=clamp(i);arm=0;$('reset').textContent='Seçili günü sıfırla';cell(o);cell(s);draw()};
-$('tap').onclick=()=>{if(c[s]>=D){say('Bu günün 1.000’i tamam.');return}set(s,c[s]+1);try{navigator.vibrate?.(c[s]==D?[80,60,80,60,200]:c[s]%100?12:[70,50,70])}catch{}};
+$('tap').onclick=()=>{if(c[s]>=D){say('Bu günün 1.000’i tamam.');return}set(s,c[s]+1);try{navigator.vibrate&&navigator.vibrate(c[s]==D?[80,60,80,60,200]:c[s]%100?12:[70,50,70])}catch(e){}};
 $('add').onclick=()=>{const v=Math.min(D,c[s]+100);say(`${v-c[s]} eklendi.`);set(s,v)};
 $('undo').onclick=()=>{const p=h.pop();if(p){if(p[0]!=s)go(p[0]);set(p[0],p[1],0)}else if(c[s])set(s,c[s]-1,0)};
 $('prev').onclick=()=>go(s-1);$('next').onclick=()=>go(s+1);
 $('cal').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);$('date').closest('.day').scrollIntoView({block:'start'})}};
 $('reset').onclick=()=>{if(!arm){arm=1;$('reset').textContent=`${s+1}. günü sıfırlamak için tekrar dokun`;return}arm=0;$('reset').textContent='Seçili günü sıfırla';set(s,0)};
-$('copy').onclick=async()=>{const x=`${s+1}. gün tamam`;try{await navigator.clipboard.writeText(x);say('Kopyalandı, yoruma yapıştır.')}catch{say(`Yoruma şunu yaz: ${x}`)}};
+$('copy').onclick=async()=>{const x=`${s+1}. gün tamam`;try{await navigator.clipboard.writeText(x);say('Kopyalandı, yoruma yapıştır.')}catch(e){say(`Yoruma şunu yaz: ${x}`)}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;load();const n=today(),o=td;if(n!=o){td=n;if(s==clamp(o))s=clamp(n)}cells.forEach((_,i)=>cell(i));draw()});
-cells.forEach((_,i)=>cell(i));draw();try{navigator.storage?.persist?.().catch(()=>{})}catch{}
+cells.forEach((_,i)=>cell(i));draw();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 }</script></body></html>
