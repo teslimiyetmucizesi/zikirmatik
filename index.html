@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>70.000 Tevhid Zikirmatiği</title>
+<meta name="description" content="26 Aralık 2026 – 5 Mart 2027, 70 gün, günde 1.000 Kelime-i Tevhid"><meta name="theme-color" content="#04124a"><meta name="apple-mobile-web-app-title" content="Zikirmatik"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#030a26;--ink:#fff;--gold:#ffd873;--deep:#d29b4c;--soft:#c9cbdc;--line:#3a3f63}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,#04124a 0,#030a26 620px,#01040f 100%) var(--bg);color:var(--ink);font:500 16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:auto;padding:18px 16px 40px}
+h1,h2,p{margin:0}h2{color:var(--gold);font-size:22px;line-height:1.25}
+button{font:600 16px Poppins,system-ui,sans-serif;color:var(--gold);background:#0a1540;border:1px solid var(--deep);border-radius:14px;min-height:48px;padding:8px 14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}button:disabled{opacity:.4;cursor:default}
+section{margin-top:34px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+header{display:flex;align-items:center;gap:12px}header img{width:46px;clip-path:circle(41%);transform:scale(1.2)}header b{display:block;color:var(--gold);font-size:14px;font-weight:600}h1{font-size:20px;line-height:1.2}
+.day{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;margin-top:18px;text-align:center}.day button{padding:0;font-size:24px}.day b{display:block;font-size:26px;line-height:1.2;color:var(--gold)}.day span{color:var(--soft)}
+#say{margin-top:16px;text-align:center;font-size:23px;font-weight:600;line-height:1.3;min-height:60px;display:grid;place-items:center}#say.full{color:var(--gold)}
+#tap{position:relative;display:block;width:min(100%,370px);aspect-ratio:1;margin:4px auto 0;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,#12256b 0,#081346 56%,transparent 57%);user-select:none;-webkit-user-select:none;color:#fff}
+#tap:active{transform:scale(.985)}#tap svg{position:absolute;inset:0;width:100%;height:100%}
+#tap div{position:relative;pointer-events:none}#n{display:block;font-size:76px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}#tap small{display:block;font-size:16px;font-weight:500;color:var(--soft);margin-top:6px}#tour{color:var(--gold)!important}
+circle{fill:#26305f}circle.on{fill:url(#amber)}
+.vak{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px;text-align:center;font-size:13px;color:var(--soft)}.vak i{display:block;height:10px;border-radius:5px;background:#26305f;overflow:hidden;margin-bottom:4px}.vak u{display:block;height:100%;background:var(--gold)}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#done{margin-top:16px;padding:16px;border-radius:16px;background:var(--gold);color:#04124a;text-align:center;font-weight:600}#done b{display:block;font-size:22px}#done button{margin-top:10px;width:100%;background:#04124a}
+.msg{text-align:center;color:var(--gold);min-height:24px;margin-top:8px;font-size:15px}
+</style>
+<header><img alt="" src="icon.png"><div><h1>70.000 Kelime-i Tevhid hatmi</h1><b>@teslimiyetmucizesi</b></div></header>
+<div class="day"><button id="prev" aria-label="Önceki gün">‹</button><div aria-live="polite"><b id="date"></b><span id="dn"></span></div><button id="next" aria-label="Sonraki gün">›</button></div>
+<p id="say"></p>
+<button id="tap" aria-label="Say"><svg viewBox="0 0 340 340" aria-hidden="true"><defs><radialGradient id="amber" cx=".35" cy=".3"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#ffc13d"/><stop offset="1" stop-color="#b5650f"/></radialGradient></defs><g id="beads"></g></svg><div><span id="n">0</span><small>/ 1.000</small><small id="tour"></small></div></button>
+<div class="vak" id="vak"></div>
+<div class="act"><button id="undo">Geri al</button><button id="add">100 ekle</button></div>
+<p class="msg" id="msg" role="status"></p>
+<a class="git" href="#ekle">📱 Telefonuma nasıl eklerim?</a>
+<div id="done" hidden><b id="dt"></b><span id="ds"></span><button id="copy">Yorum için kopyala</button></div>
+
+<style>.tot b{display:block;font-size:40px;line-height:1.15;color:var(--gold);font-variant-numeric:tabular-nums}.bar{height:14px;border-radius:7px;background:#26305f;overflow:hidden;margin:10px 0 8px}.bar i{display:block;height:100%;background:var(--gold)}.tot p{color:var(--soft)}</style>
+<section class="tot"><h2>Hatmimin toplamı</h2><b><span id="t">0</span> / 70.000</b><div class="bar"><i id="tb"></i></div><p id="ti"></p></section>
+
+<style>
+h3{margin:18px 0 8px;font-size:16px;font-weight:600}.g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.g button{position:relative;padding:4px 0;min-height:54px;border-radius:10px;border-color:var(--line);color:#fff;line-height:1.1;font-size:17px;overflow:hidden}.g small{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:3px}
+.g button i{position:absolute;left:0;bottom:0;height:5px;background:var(--gold)}.g .ok{background:var(--gold);color:#04124a}.g .ok small{color:#04124a}.g .now{border:2px solid var(--gold)}.g .sel{outline:3px solid #fff;outline-offset:1px}
+</style>
+<section><h2>70 günün takvimi</h2><p style="color:var(--soft)">Bir güne dokun, o günün tevhidini oradan say. Altın renkli günler tamam.</p><div id="cal"></div></section>
+
+<style>.txt p{margin-top:12px}.txt .q{color:var(--gold);font-weight:600;font-size:18px}.txt strong{color:var(--gold)}#reset{width:100%;margin-top:18px}.note{color:var(--soft);font-size:14px}</style>
+<section class="txt"><h2>Niyet</h2><p class="q">“Allah’ım, iman-ı kâmil ile göç edebilmek için okuyacağım tevhid hatminin sevabını kendi ruhu makamıma hediye ediyorum. Sen haberdar eyle.”</p><p>diye niyet edip abdestli bir şekilde okuyalım inşallah.</p></section>
+<section class="txt"><h2>Nasıl okuyacağız?</h2><p><strong>99 defa</strong><br>Lâ ilâhe illallah</p><p><strong>100. defada</strong><br>Lâ ilâhe illallah Muhammedün Resûlullah.</p><p>Her namazdan sonra iki tur okuyabilirsin.</p><p>Kadir Gecesi’nde hatim duasını yaptırdığımızda mutlaka bitirmiş ol ki ruhuna gönderebilesin.</p></section>
+<style>#ekle ol{margin:6px 0 0;padding-left:22px}#ekle li{margin:4px 0;padding-left:4px}#ekle li::marker{color:var(--gold);font-weight:700}#ekle h3{color:var(--gold);margin:18px 0 0;font-size:18px}.git{display:block;text-align:center;color:var(--gold);padding:12px;margin-top:4px}</style>
+<section class="txt" id="ekle"><h2>Telefonuma nasıl eklerim?</h2><p>Instagram içindeysen önce sağ üstteki üç noktaya (⋯) dokun, “Tarayıcıda aç”ı seç. Sonra telefonuna göre devam et:</p>
+<h3>iPhone (Safari)</h3><ol><li>Paylaş simgesine dokun.</li><li>“Ana Ekrana Ekle”yi seç.</li></ol>
+<h3>Samsung</h3><ol><li>Sağ alttaki üç çizgiye (☰) dokun.</li><li>“Sayfayı şuraya ekle”yi, sonra “Ana ekran”ı seç.</li><li>“Ekle”ye dokun.</li></ol>
+<h3>Diğer Android telefonlar (Chrome)</h3><ol><li>Sağ üstteki üç noktaya (⋮) dokun.</li><li>“Ana ekrana ekle”yi seç.</li></ol>
+<p class="note">Menü yazıları telefonuna göre biraz değişebilir. Samsung’da çıkmazsa linki Chrome’da aç. Önce simgeyi ekle, sonra saymaya başla ve hep o simgeden gir.</p></section>
+<section class="txt"><h2>Sayımın kaybolmasın</h2><p class="note">Sayın yalnızca bu telefonda ve bu tarayıcıda saklanır, kimse görmez. Hep aynı tarayıcıdan aç. Instagram içinden değil, Safari veya Chrome’dan açman daha güvenli. Sayı silinirse takvimden günü seçip “100 ekle” ile geri tamamlayabilirsin.</p><button id="reset">Seçili günü sıfırla</button></section>
+</main><script>{
+const $=i=>document.getElementById(i),K='tevhid70',N=70,D=1000,f=n=>n.toLocaleString('tr-TR'),day=i=>new Date(2026,11,26+i);
+const today=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,26))/864e5)},clamp=i=>Math.max(0,Math.min(N-1,i));
+let c=Array(N).fill(0),store=true;
+const load=()=>{try{const a=JSON.parse(localStorage.getItem(K));if(Array.isArray(a))c=c.map((_,i)=>Math.max(0,Math.min(D,a[i]|0)))}catch{store=false}};load();
+let td=today(),s=clamp(td),h=[],arm=0,mt;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(c))}catch{store=false}};
+const say=t=>{$('msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',3500)};
+$('beads').innerHTML=Array.from({length:100},(_,i)=>{const a=(i+1)/100*2*Math.PI-Math.PI/2,b=i==99;return `<circle cx="${(170+152*Math.cos(a)).toFixed(1)}" cy="${(170+152*Math.sin(a)).toFixed(1)}" r="${b?9:4.4}"/>`}).join('');
+const beads=[...$('beads').children];
+$('vak').innerHTML=['Sabah','Öğle','İkindi','Akşam','Yatsı'].map(v=>`<div><i><u></u></i>${v}</div>`).join('');const vk=[...document.querySelectorAll('.vak u')];
+let html='',m=-1;for(let i=0;i<N;i++){const d=day(i);if(d.getMonth()!=m){m=d.getMonth();html+=(i?'</div>':'')+`<h3>${d.toLocaleDateString('tr-TR',{month:'long',year:'numeric'})}</h3><div class="g">`}html+=`<button data-i="${i}">${d.getDate()}<small>${i+1}. gün</small><i></i></button>`}$('cal').innerHTML=html+'</div>';
+const cells=[...document.querySelectorAll('.g button')];
+const cell=i=>{const e=cells[i],ok=c[i]>=D;e.className=(ok?'ok ':'')+(i==td?'now ':'')+(i==s?'sel':'');e.lastChild.style.width=ok?0:c[i]/10+'%';e.setAttribute('aria-label',`${day(i).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}, ${i+1}. gün, ${f(c[i])} tevhid`)};
+const draw=()=>{const v=c[s],r=v%100,ok=v>=D,on=v&&!r?100:r,full=r==99&&!ok;
+ $('date').textContent=day(s).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});$('dn').textContent=`${s+1}. gün / ${N}`+(s==td?' • Bugün':'');
+ $('say').textContent=ok?'Bugünkü 1.000 tamam':full?'Lâ ilâhe illallah Muhammedün Resûlullah.':'Lâ ilâhe illallah';if(ok&&s!=td)$('say').textContent='Bu günün 1.000’i tamam';$('say').className=full||ok?'full':'';
+ $('n').textContent=f(v);$('tour').textContent=ok?'10 tur tamam':`${Math.floor(v/100)+1}. tur • ${r}/100`;beads.forEach((b,i)=>b.setAttribute('class',i<on?'on':''));
+ vk.forEach((u,i)=>u.style.width=Math.max(0,Math.min(200,v-i*200))/2+'%');
+ $('prev').disabled=!s;$('next').disabled=s==N-1;$('add').disabled=ok;$('undo').disabled=!v&&!h.length;$('done').hidden=!ok;
+ const t=c.reduce((a,b)=>a+b),g=c.filter(x=>x>=D).length;if(ok){$('dt').textContent=`${s+1}. gün tamam`;$('ds').textContent=`Toplam ${f(t)} / 70.000`}
+ $('t').textContent=f(t);$('tb').style.width=t/700+'%';$('ti').textContent=t>=N*D?'70.000 tamamlandı.':`${g} gün tamam, ${f(N*D-t)} tevhid kaldı.`;
+ if(!store)say('Bu tarayıcı sayını saklayamıyor. Safari veya Chrome’dan aç.')};
+const set=(i,v,rec=1)=>{if(rec)h.push([i,c[i]]);if(h.length>300)h.shift();c[i]=v;save();cell(i);draw()};
+const go=i=>{const o=s;s=clamp(i);arm=0;$('reset').textContent='Seçili günü sıfırla';cell(o);cell(s);draw()};
+$('tap').onclick=()=>{if(c[s]>=D){say('Bu günün 1.000’i tamam.');return}set(s,c[s]+1);try{navigator.vibrate?.(c[s]==D?[80,60,80,60,200]:c[s]%100?12:[70,50,70])}catch{}};
+$('add').onclick=()=>{const v=Math.min(D,c[s]+100);say(`${v-c[s]} eklendi.`);set(s,v)};
+$('undo').onclick=()=>{const p=h.pop();if(p){if(p[0]!=s)go(p[0]);set(p[0],p[1],0)}else if(c[s])set(s,c[s]-1,0)};
+$('prev').onclick=()=>go(s-1);$('next').onclick=()=>go(s+1);
+$('cal').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);$('date').closest('.day').scrollIntoView({block:'start'})}};
+$('reset').onclick=()=>{if(!arm){arm=1;$('reset').textContent=`${s+1}. günü sıfırlamak için tekrar dokun`;return}arm=0;$('reset').textContent='Seçili günü sıfırla';set(s,0)};
+$('copy').onclick=async()=>{const x=`${s+1}. gün tamam`;try{await navigator.clipboard.writeText(x);say('Kopyalandı, yoruma yapıştır.')}catch{say(`Yoruma şunu yaz: ${x}`)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;load();const n=today(),o=td;if(n!=o){td=n;if(s==clamp(o))s=clamp(n)}cells.forEach((_,i)=>cell(i));draw()});
+cells.forEach((_,i)=>cell(i));draw();try{navigator.storage?.persist?.().catch(()=>{})}catch{}
+}</script></body></html>
